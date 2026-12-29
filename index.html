@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Haven — Curated architectural stays across Europe</title>
+    <meta
+      name="description"
+      content="Haven is a curated marketplace for architectural cabins, villas, and minimalist retreats across Europe. Portfolio concept redesign."
+    />
+    <meta property="og:title" content="Haven — Curated stays" />
+    <meta
+      property="og:description"
+      content="Architectural cabins, coastal pavilions, and minimalist retreats across Europe."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./src/styles/main.css" />
+  </head>
+  <body>
+    <!-- STICKY HEADER + PILL SEARCH BAR -->
+    <header class="site-header" id="site-header">
+      <div class="header-inner">
+        <!-- Brand -->
+        <a href="#top" class="brand-link" id="brand-reset" aria-label="Haven home">
+          <svg
+            class="brand-mark"
+            width="28"
+            height="28"
+            viewBox="0 0 32 32"
+            fill="none"
+            aria-hidden="true"
+          >
+            <rect width="32" height="32" rx="8" fill="#FF385C" />
+            <path
+              d="M7.5 14.8L16 8.2L24.5 14.8"
+              stroke="#FFFFFF"
+              stroke-width="2.4"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M11 13.5V23M21 13.5V23M11 18.2H21"
+              stroke="#FFFFFF"
+              stroke-width="2.3"
+              stroke-linecap="round"
+            />
+          </svg>
+          <span class="brand-wordmark">haven</span>
+        </a>
+
+        <!-- Desktop Interactive Search Pill -->
+        <div class="search-pill-wrap" id="desktop-search-wrap">
+          <div class="search-pill" role="search" aria-label="Search stays">
+            <label class="search-seg search-seg-where">
+              <span class="seg-label">Where</span>
+              <input
+                type="text"
+                id="search-where-input"
+                class="seg-input"
+                placeholder="Search destinations"
+                autocomplete="off"
+              />
+            </label>
+
+            <span class="search-sep" aria-hidden="true"></span>
+
+            <button
+              type="button"
+              class="search-seg search-seg-btn"
+              id="nights-popover-trigger"
+              aria-expanded="false"
+              aria-controls="nights-popover"
+            >
+              <span class="seg-label">Nights</span>
+              <span class="seg-value" id="header-nights-label">5 nights</span>
+            </button>
+
+            <span class="search-sep" aria-hidden="true"></span>
+
+            <button
+              type="button"
+              class="search-seg search-seg-btn"
+              id="guests-popover-trigger"
+              aria-expanded="false"
+              aria-controls="guests-popover"
+            >
+              <span class="seg-label">Who</span>
+              <span class="seg-value" id="header-guests-label">2 guests</span>
+            </button>
+
+            <button
+              type="button"
+              class="search-submit-btn"
+              id="search-submit-btn"
+              aria-label="Search stays"
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="7" />
+                <path d="m20 20-3.5-3.5" />
+              </svg>
+            </button>
+          </div>
+
+          <!-- Nights Popover -->
+          <div class="search-popover" id="nights-popover" hidden role="dialog" aria-label="Select nights">
+            <div class="popover-row">
+              <div>
+                <div class="popover-title">Stay length</div>
+                <div class="popover-sub">Choose 2 to 14 nights</div>
+              </div>
+              <div class="stepper">
+                <button type="button" class="stepper-btn" id="header-nights-dec" aria-label="Decrease nights">−</button>
+                <span class="stepper-val" id="popover-nights-val">5</span>
+                <button type="button" class="stepper-btn" id="header-nights-inc" aria-label="Increase nights">+</button>
+              </div>
+            </div>
+            <div class="popover-presets">
+              <button type="button" class="preset-chip" data-night-preset="2">2 nights</button>
+              <button type="button" class="preset-chip is-active" data-night-preset="5">5 nights</button>
+              <button type="button" class="preset-chip" data-night-preset="7">7 nights</button>
+              <button type="button" class="preset-chip" data-night-preset="14">14 nights</button>
+            </div>
+          </div>
+
+          <!-- Guests Popover -->
+          <div class="search-popover" id="guests-popover" hidden role="dialog" aria-label="Select guests">
+            <div class="popover-row">
+              <div>
+                <div class="popover-title">Guests</div>
+                <div class="popover-sub">Adults &amp; companions (1–8)</div>
+              </div>
+              <div class="stepper">
+                <button type="button" class="stepper-btn" id="header-guests-dec" aria-label="Decrease guests">−</button>
+                <span class="stepper-val" id="popover-guests-val">2</span>
+                <button type="button" class="stepper-btn" id="header-guests-inc" aria-label="Increase guests">+</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mobile Compact Search Pill -->
+        <div class="mobile-search-bar">
+          <button type="button" class="mobile-search-pill" id="mobile-search-trigger" aria-label="Open search">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" />
+              <path d="m20 20-3.5-3.5" />
+            </svg>
+            <div class="mobile-pill-text">
+              <span class="mobile-pill-title" id="mobile-pill-title">Where to?</span>
+              <span class="mobile-pill-sub" id="mobile-pill-sub">5 nights · 2 guests</span>
+            </div>
+          </button>
+          <button type="button" class="mobile-filter-circle" data-open-filters aria-label="Filters">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="4" y1="6" x2="20" y2="6" />
+              <line x1="4" y1="12" x2="20" y2="12" />
+              <line x1="4" y1="18" x2="20" y2="18" />
+              <circle cx="9" cy="6" r="2" fill="#FFFFFF" />
+              <circle cx="15" cy="12" r="2" fill="#FFFFFF" />
+              <circle cx="10" cy="18" r="2" fill="#FFFFFF" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Right Header Actions -->
+        <div class="header-actions">
+          <button
+            type="button"
+            class="header-action-btn"
+            id="saved-toggle-btn"
+            aria-pressed="false"
+          >
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 20.5s-7.5-4.6-9.5-9.2C1.2 8.2 3.2 5 6.6 5c2 0 3.6 1 5.4 3 1.8-2 3.4-3 5.4-3 3.4 0 5.4 3.2 4.1 6.3-2 4.6-9.5 9.2-9.5 9.2Z" />
+            </svg>
+            <span>Saved (<span id="saved-count">0</span>)</span>
+          </button>
+          <button type="button" class="header-action-btn header-host-btn" id="open-host-btn">
+            Host a stay
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- STICKY CATEGORY & CONTROLS BAR -->
+    <div class="category-bar" id="category-bar">
+      <div class="category-bar-inner">
+        <nav class="category-scroll" id="category-list" aria-label="Stay categories"></nav>
+
+        <div class="category-controls">
+          <button type="button" class="filters-btn" data-open-filters id="filters-btn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="4" y1="6" x2="20" y2="6" />
+              <line x1="4" y1="12" x2="20" y2="12" />
+              <line x1="4" y1="18" x2="20" y2="18" />
+              <circle cx="9" cy="6" r="2" fill="#FFFFFF" />
+              <circle cx="15" cy="12" r="2" fill="#FFFFFF" />
+              <circle cx="10" cy="18" r="2" fill="#FFFFFF" />
+            </svg>
+            <span>Filters</span>
+            <span class="filters-badge" id="filters-badge" hidden>0</span>
+          </button>
+
+          <button
+            type="button"
+            class="tax-toggle-card"
+            id="tax-toggle-btn"
+            role="switch"
+            aria-checked="false"
+          >
+            <span class="tax-toggle-label">Display total before taxes</span>
+            <span class="pill-switch" id="tax-switch-track" aria-hidden="true">
+              <span class="pill-switch-knob"></span>
+            </span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MAIN CONTENT STAGE -->
+    <main class="main-stage" id="top">
+      <div class="stays-container" id="list-view">
+        <div class="results-meta-row" id="results-meta-row" hidden>
+          <span id="results-summary-text"></span>
+          <button type="button" class="text-reset-link" id="inline-reset-btn">Clear filters</button>
+        </div>
+
+        <div class="stays-grid" id="stays-grid" aria-live="polite"></div>
+
+        <div class="empty-state" id="empty-state" hidden>
+          <h2 class="empty-title">No exact matches</h2>
+          <p class="empty-copy">Try adjusting your destination, guest count, or clearing some of your filters.</p>
+          <button type="button" class="btn btn-dark" id="empty-reset-btn">Reset filters</button>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE STYLIZED EUROPE MAP VIEW -->
+      <section class="map-view" id="map-view" hidden aria-label="Interactive stays map">
+        <div class="map-canvas" id="map-canvas">
+          <svg
+            class="europe-map-svg"
+            viewBox="0 0 1000 720"
+            preserveAspectRatio="xMidYMid slice"
+            aria-hidden="true"
+          >
+            <rect width="1000" height="720" fill="#F2F4F7" />
+            <!-- Subtle architectural latitude/longitude lines -->
+            <g stroke="#E5E8EE" stroke-width="1" stroke-dasharray="4 6">
+              <line x1="0" y1="180" x2="1000" y2="180" />
+              <line x1="0" y1="360" x2="1000" y2="360" />
+              <line x1="0" y1="540" x2="1000" y2="540" />
+              <line x1="250" y1="0" x2="250" y2="720" />
+              <line x1="500" y1="0" x2="500" y2="720" />
+              <line x1="750" y1="0" x2="750" y2="720" />
+            </g>
+            <!-- Stylized clean European landmass contours -->
+            <g fill="#FFFFFF" stroke="#DFE3EA" stroke-width="1.5" stroke-linejoin="round">
+              <!-- UK & Scotland -->
+              <path d="M275 182 L318 168 L342 204 L334 252 L352 292 L322 332 L272 336 L268 300 L292 268 L270 232 Z" />
+              <!-- Ireland -->
+              <path d="M214 258 L254 246 L264 294 L232 320 L204 296 Z" />
+              <!-- Iceland hint -->
+              <path d="M98 78 L162 68 L178 104 L126 118 L88 102 Z" />
+              <!-- Scandinavia (Norway/Sweden/Finland) -->
+              <path d="M430 102 L488 54 L574 44 L646 78 L664 148 L612 204 L572 192 L538 248 L488 262 L448 228 L428 172 Z" />
+              <!-- Continental Europe -->
+              <path d="M196 490 L248 470 L328 452 L366 362 L422 316 L496 306 L574 282 L664 256 L780 242 L910 258 L980 356 L940 500 L842 544 L768 524 L742 586 L686 602 L652 536 L588 504 L548 538 L582 608 L544 636 L492 548 L452 512 L396 520 L344 548 L296 594 L216 588 L192 544 Z" />
+              <!-- Mallorca / Balearics -->
+              <path d="M376 534 L408 528 L414 550 L382 556 Z" />
+              <!-- Corsica & Sardinia -->
+              <path d="M480 518 L498 514 L500 546 L482 550 Z" />
+              <path d="M476 560 L504 556 L502 608 L474 606 Z" />
+              <!-- Sicily -->
+              <path d="M542 630 L586 626 L580 656 L540 650 Z" />
+              <!-- Santorini / Aegean islands hint -->
+              <path d="M726 562 L750 558 L754 576 L730 580 Z" />
+              <path d="M720 604 L764 600 L768 618 L724 622 Z" />
+            </g>
+            <!-- Quiet region labels -->
+            <g fill="#B1B7C2" font-family="Inter, sans-serif" font-size="11" font-weight="500" letter-spacing="1.4">
+              <text x="120" y="400">ATLANTIC OCEAN</text>
+              <text x="415" y="618">MEDITERRANEAN SEA</text>
+              <text x="352" y="250">NORTH SEA</text>
+              <text x="515" y="135">SCANDINAVIA</text>
+              <text x="580" y="380">CENTRAL EUROPE</text>
+            </g>
+          </svg>
+
+          <!-- Price Pins Layer -->
+          <div class="map-pins-layer" id="map-pins-layer"></div>
+
+          <!-- Selected Stay Floating Mini Card -->
+          <div class="map-mini-card" id="map-mini-card" hidden></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FLOATING SHOW MAP / SHOW LIST PILL -->
+    <button type="button" class="floating-map-btn" id="map-toggle-btn">
+      <span id="map-toggle-label">Show map</span>
+      <svg id="map-toggle-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21" />
+        <line x1="9" y1="3" x2="9" y2="18" />
+        <line x1="15" y1="6" x2="15" y2="21" />
+      </svg>
+    </button>
+
+    <!-- MINIMALIST 4-COLUMN FOOTER -->
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-grid">
+          <div class="footer-col">
+            <h3 class="footer-heading">Support</h3>
+            <ul>
+              <li><a href="#top" data-footer-notice="Help Center">Help Center</a></li>
+              <li><a href="#top" data-footer-notice="Safety & Protection">HavenCover Protection</a></li>
+              <li><a href="#top" data-footer-notice="Cancellation options">Cancellation options</a></li>
+              <li><a href="#top" data-footer-notice="Accessibility support">Accessibility support</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h3 class="footer-heading">Hosting</h3>
+            <ul>
+              <li><button type="button" class="footer-link-btn" id="footer-host-btn">Haven your retreat</button></li>
+              <li><a href="#top" data-footer-notice="Design guidelines">Architectural standards</a></li>
+              <li><a href="#top" data-footer-notice="Host resources">Host resources</a></li>
+              <li><a href="#top" data-footer-notice="Community forum">Community forum</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h3 class="footer-heading">Haven</h3>
+            <ul>
+              <li><a href="#top" data-footer-notice="Editorial journal">Editorial journal</a></li>
+              <li><a href="#top" data-footer-notice="Curated architects">Featured architects</a></li>
+              <li><a href="#top" data-footer-notice="Careers">Careers</a></li>
+              <li><a href="#top" data-footer-notice="Press">Press &amp; media</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h3 class="footer-heading">Explore</h3>
+            <ul>
+              <li><button type="button" class="footer-link-btn" data-cat-jump="Cabins">Alpine Cabins</button></li>
+              <li><button type="button" class="footer-link-btn" data-cat-jump="Beachfront">Coastal Villas</button></li>
+              <li><button type="button" class="footer-link-btn" data-cat-jump="Lakefront">Lakefront Retreats</button></li>
+              <li><button type="button" class="footer-link-btn" data-cat-jump="Minimalist">Minimalist Homes</button></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <div class="footer-legal">
+            <span>© 2026 Haven Concept</span>
+            <span aria-hidden="true">·</span>
+            <span>Portfolio Concept — inspired by modern hospitality marketplaces. Built exclusively for demonstration.</span>
+          </div>
+          <div class="footer-locale">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10" />
+              <line x1="2" y1="12" x2="22" y2="12" />
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+            </svg>
+            <span>English</span>
+            <span aria-hidden="true">·</span>
+            <span>EUR €</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- FILTERS MODAL -->
+    <div class="modal-backdrop" id="filters-modal" hidden role="dialog" aria-modal="true" aria-labelledby="filters-modal-title">
+      <div class="modal-card filters-modal-card">
+        <div class="modal-header">
+          <button type="button" class="icon-circle-btn" data-close-modal="filters-modal" aria-label="Close filters">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <path d="M18 6 6 18" />
+              <path d="m6 6 12 12" />
+            </svg>
+          </button>
+          <h2 class="modal-title" id="filters-modal-title">Filters</h2>
+          <span style="width:32px"></span>
+        </div>
+
+        <div class="modal-body filters-modal-body">
+          <div class="filter-block">
+            <h3 class="filter-block-title">Price range</h3>
+            <p class="filter-block-sub">Maximum nightly rate: <strong id="filter-max-price-label">€350</strong></p>
+            <input
+              type="range"
+              id="filter-max-price"
+              class="price-range-slider"
+              min="150"
+              max="350"
+              step="5"
+              value="350"
+              aria-label="Maximum nightly price in euros"
+            />
+            <div class="range-bounds">
+              <span>€150 / night</span>
+              <span>€350 / night</span>
+            </div>
+          </div>
+
+          <div class="filter-block">
+            <h3 class="filter-block-title">Bedrooms</h3>
+            <div class="pill-choice-row" id="filter-bedrooms-row">
+              <button type="button" class="choice-pill is-active" data-min-bedrooms="0">Any</button>
+              <button type="button" class="choice-pill" data-min-bedrooms="1">1+</button>
+              <button type="button" class="choice-pill" data-min-bedrooms="2">2+</button>
+              <button type="button" class="choice-pill" data-min-bedrooms="3">3+</button>
+            </div>
+          </div>
+
+          <div class="filter-block">
+            <div class="filter-switch-row">
+              <div>
+                <h3 class="filter-block-title">Guest favorite only</h3>
+                <p class="filter-block-sub">Show only the highest-rated curated stays (4.94+)</p>
+              </div>
+              <button
+                type="button"
+                class="pill-switch"
+                id="filter-favorite-switch"
+                role="switch"
+                aria-checked="false"
+                aria-label="Guest favorite only"
+              >
+                <span class="pill-switch-knob"></span>
+              </button>
+            </div>
+          </div>
+
+          <div class="filter-block">
+            <h3 class="filter-block-title">Amenities</h3>
+            <div class="amenity-chips-grid" id="filter-amenities-grid"></div>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="text-reset-link" id="filters-clear-btn">Clear all</button>
+          <button type="button" class="btn btn-dark" id="filters-apply-btn">Show 8 stays</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- LISTING DETAIL & BOOKING CALCULATOR MODAL -->
+    <div class="modal-backdrop" id="detail-modal" hidden role="dialog" aria-modal="true" aria-labelledby="detail-modal-title">
+      <div class="modal-card detail-modal-card">
+        <div class="detail-top-bar">
+          <button type="button" class="icon-circle-btn" data-close-modal="detail-modal" aria-label="Close listing">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <path d="M18 6 6 18" />
+              <path d="m6 6 12 12" />
+            </svg>
+          </button>
+          <button type="button" class="detail-save-btn" id="detail-save-btn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 20.5s-7.5-4.6-9.5-9.2C1.2 8.2 3.2 5 6.6 5c2 0 3.6 1 5.4 3 1.8-2 3.4-3 5.4-3 3.4 0 5.4 3.2 4.1 6.3-2 4.6-9.5 9.2-9.5 9.2Z" />
+            </svg>
+            <span id="detail-save-label">Save</span>
+          </button>
+        </div>
+
+        <div class="detail-scroll-body" id="detail-body"></div>
+      </div>
+    </div>
+
+    <!-- MOBILE SEARCH MODAL -->
+    <div class="modal-backdrop" id="mobile-search-modal" hidden role="dialog" aria-modal="true" aria-labelledby="mobile-search-title">
+      <div class="modal-card mobile-search-card">
+        <div class="modal-header">
+          <button type="button" class="icon-circle-btn" data-close-modal="mobile-search-modal" aria-label="Close search">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <path d="M18 6 6 18" />
+              <path d="m6 6 12 12" />
+            </svg>
+          </button>
+          <h2 class="modal-title" id="mobile-search-title">Search stays</h2>
+          <span style="width:32px"></span>
+        </div>
+
+        <div class="modal-body mobile-search-body">
+          <label class="mobile-field">
+            <span class="mobile-field-label">Where to?</span>
+            <input type="text" id="mobile-where-input" placeholder="Dolomites, Santorini, Norway..." />
+          </label>
+
+          <div class="popover-row">
+            <div>
+              <div class="popover-title">Nights</div>
+              <div class="popover-sub">2–14 nights</div>
+            </div>
+            <div class="stepper">
+              <button type="button" class="stepper-btn" id="mobile-nights-dec" aria-label="Decrease nights">−</button>
+              <span class="stepper-val" id="mobile-nights-val">5</span>
+              <button type="button" class="stepper-btn" id="mobile-nights-inc" aria-label="Increase nights">+</button>
+            </div>
+          </div>
+
+          <div class="popover-row">
+            <div>
+              <div class="popover-title">Guests</div>
+              <div class="popover-sub">1–8 guests</div>
+            </div>
+            <div class="stepper">
+              <button type="button" class="stepper-btn" id="mobile-guests-dec" aria-label="Decrease guests">−</button>
+              <span class="stepper-val" id="mobile-guests-val">2</span>
+              <button type="button" class="stepper-btn" id="mobile-guests-inc" aria-label="Increase guests">+</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="text-reset-link" id="mobile-search-clear">Clear</button>
+          <button type="button" class="btn btn-coral" id="mobile-search-apply">Search</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- HOST DEMO MODAL -->
+    <div class="modal-backdrop" id="host-modal" hidden role="dialog" aria-modal="true" aria-labelledby="host-modal-title">
+      <div class="modal-card host-modal-card">
+        <div class="modal-header">
+          <button type="button" class="icon-circle-btn" data-close-modal="host-modal" aria-label="Close">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <path d="M18 6 6 18" />
+              <path d="m6 6 12 12" />
+            </svg>
+          </button>
+          <h2 class="modal-title" id="host-modal-title">Host on Haven</h2>
+          <span style="width:32px"></span>
+        </div>
+        <div class="modal-body host-modal-body">
+          <h3 class="host-lead">Share your architectural retreat</h3>
+          <p class="host-copy">
+            Haven curates thoughtfully designed cabins, coastal pavilions, and minimalist homes across Europe. This is an interactive portfolio concept — hosting submissions are disabled for demonstration.
+          </p>
+          <div class="host-highlights">
+            <div class="host-stat">
+              <strong>€245</strong>
+              <span>Median nightly rate</span>
+            </div>
+            <div class="host-stat">
+              <strong>4.93</strong>
+              <span>Average guest rating</span>
+            </div>
+            <div class="host-stat">
+              <strong>8</strong>
+              <span>Curated destinations</span>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <span></span>
+          <button type="button" class="btn btn-dark" data-close-modal="host-modal">Got it</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- TOAST -->
+    <div class="toast" id="haven-toast" hidden role="status" aria-live="polite"></div>
+
+    <script type="module" src="./src/js/main.js"></script>
+  </body>
+</html>
